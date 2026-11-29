@@ -2065,4 +2065,24 @@ el.addEventListener("animationend",function(e){if(e.target===el&&(e.animationNam
 el.addEventListener("click",function(){el.classList.add("skip");document.querySelectorAll(".hero>*").forEach(function(n){n.style.animationDelay=".25s"});});
 setTimeout(done,4500);})();
 </script>
+<script>
+(function(){
+  try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
+  var top=function(){ window.scrollTo(0,0); };
+  top(); window.addEventListener("load",top); window.addEventListener("pageshow",function(e){ if(e.persisted) top(); });
+  /* gentle scroll nudge until the visitor scrolls themselves */
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var stopped=false, ours=false, timer=null;
+  var stop=function(){ if(stopped) return; stopped=true; clearTimeout(timer); ["wheel","touchstart","keydown","mousedown"].forEach(function(t){ window.removeEventListener(t,stop,true); }); };
+  ["wheel","touchstart","keydown","mousedown"].forEach(function(t){ window.addEventListener(t,stop,{capture:true,passive:true}); });
+  window.addEventListener("scroll",function(){ if(!ours && window.scrollY>4) stop(); },{passive:true});
+  var ease=function(t){ return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; };
+  var anim=function(from,to,dur,done){ var t0=performance.now(); ours=true;
+    (function f(now){ if(stopped){ ours=false; return; } var k=Math.min(1,(now-t0)/dur); window.scrollTo(0,from+(to-from)*ease(k)); if(k<1) requestAnimationFrame(f); else { ours=false; done&&done(); } })(t0); };
+  var nudge=function(){ if(stopped) return;
+    if(document.hidden || window.scrollY>4 || (document.getElementById("intro"))){ timer=setTimeout(nudge,1500); return; }
+    anim(0,64,700,function(){ timer=setTimeout(function(){ anim(window.scrollY,0,700,function(){ timer=setTimeout(nudge,4200); }); },280); }); };
+  timer=setTimeout(nudge,3600);
+})();
+</script>
 </body></html>
