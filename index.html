@@ -5,11 +5,11 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anushka Jain · UI/UX Designer</title>
-<link rel="canonical" href="https://anushka-designs.github.io/">
-<meta property="og:url" content="https://anushka-designs.github.io/">
+<link rel="canonical" href="https://anushkadesigns.in/">
+<meta property="og:url" content="https://anushkadesigns.in/">
 <meta name="description" content="Anushka Jain is a UI/UX and product designer in Pune with 5+ years designing enterprise B2B and B2C products in media and advertising, legal compliance, healthcare and insurance, designing with tools like Lovable and Figma Make.">
 <meta name="author" content="Anushka Jain">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anushka Jain", "jobTitle": "UI/UX Designer", "email": "mailto:itsanushkajain@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Pune", "addressCountry": "IN"}, "url": "https://anushka-designs.github.io/", "sameAs": ["https://www.linkedin.com/in/anushka-jain19/"], "worksFor": {"@type": "Organization", "name": "Cybage Software"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "ITM University, Gwalior"}, {"@type": "EducationalOrganization", "name": "ImaginXP UI/UX School"}], "knowsAbout": ["UX design", "UI design", "Product design", "Interaction design", "Enterprise UX", "B2B SaaS", "Design systems", "Prototyping", "Wireframing", "User research", "Information architecture", "Usability", "Role-based access design", "Complex forms", "Data grids", "Figma", "Figma Make", "Lovable", "Design QA", "Visual design", "Front-end design review", "Client communication", "Framer", "Adobe XD", "Sketch", "Stakeholder communication", "Developer handoff", "Agile"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anushka Jain", "jobTitle": "UI/UX Designer", "email": "mailto:itsanushkajain@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Pune", "addressCountry": "IN"}, "url": "https://anushkadesigns.in/", "sameAs": ["https://www.linkedin.com/in/anushka-jain19/"], "worksFor": {"@type": "Organization", "name": "Cybage Software"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "ITM University, Gwalior"}, {"@type": "EducationalOrganization", "name": "ImaginXP UI/UX School"}], "knowsAbout": ["UX design", "UI design", "Product design", "Interaction design", "Enterprise UX", "B2B SaaS", "Design systems", "Prototyping", "Wireframing", "User research", "Information architecture", "Usability", "Role-based access design", "Complex forms", "Data grids", "Figma", "Figma Make", "Lovable", "Design QA", "Visual design", "Front-end design review", "Client communication", "Framer", "Adobe XD", "Sketch", "Stakeholder communication", "Developer handoff", "Agile"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
@@ -1821,7 +1821,7 @@ const DOODLES=[
 ];
 const HAND_NOTES={"/work/legal":"rules change almost monthly!","/work/legal-build":"where I first designed with AI","/work/media":"7 products, 2 designers, lots of CRs"};
 function initHand(root){
-  const path=(location.hash.replace(/^#/,"")||"/").split("?")[0];
+  const path=curPath();
   // squiggles under section headings
   root.querySelectorAll(".sec > h2").forEach((h,i)=>{
     if(h.querySelector(".sq")) return;
@@ -2207,9 +2207,24 @@ const routes = {
   "/work/legal":legal, "/work/legal-build":legalBuild,
   "/work/media":media, "/work/media/deep-dive":mediaDeep
 };
+/* ===== Router: clean URLs on the live domain, # elsewhere */
+const CLEAN=/(^|\.)anushkadesigns\.in$|\.github\.io$/.test(location.hostname);
+function curPath(){ if(CLEAN){ const p=location.pathname.replace(/\/+$/,"")||"/"; return p; } return (location.hash.replace(/^#/,"")||"/").split("?")[0]; }
+if(CLEAN){
+  if(/^#\//.test(location.hash)) history.replaceState(null,"",location.hash.slice(1)||"/");
+  document.addEventListener("click",e=>{
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    const a=e.target.closest('a[href^="#/"]'); if(!a) return;
+    e.preventDefault(); const to=a.getAttribute("href").slice(1)||"/";
+    if(to!==curPath()) history.pushState(null,"",to);
+    setTimeout(render,0);
+  },true);
+  window.addEventListener("popstate",()=>render());
+  const fix=root=>root.querySelectorAll('a[href^="#/"]').forEach(a=>{ a.dataset.r=a.getAttribute("href"); });
+}
 let lastFn=null;
 function render(){
-  const path = (location.hash.replace(/^#/,"")||"/").split("?")[0];
+  const path = curPath();
   if(document.getElementById(path)) return; // in-page anchor (sub-nav)
   const fn = routes[path];
   if(!fn && path.startsWith("legal-")) return;
