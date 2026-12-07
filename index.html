@@ -864,6 +864,23 @@ body.intro .hero>*:nth-child(2){animation-delay:2.2s}
 .br-logo{opacity:1!important}
 .brands li span:not(.br-logo):not(.sr){font-size:13px}
 @media (max-width:640px){.brands li{padding:18px 16px}.brands li:nth-child(3){padding-left:16px}}
+/* ===== Screen showcase: soft stage + browser window */
+.stage{position:relative;padding:clamp(14px,2.6vw,28px);border-radius:20px;background:
+  radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%),
+  radial-gradient(110% 90% at 100% 100%,color-mix(in srgb,var(--c2) 14%,transparent),transparent 60%),
+  color-mix(in srgb,var(--surface) 70%,#fff);
+  box-shadow:inset 0 0 0 1px rgba(16,24,40,.05)}
+.win{position:relative;border-radius:12px;overflow:hidden;background:#fff;
+  box-shadow:0 0 0 1px rgba(16,24,40,.07),0 2px 4px rgba(16,24,40,.05),0 22px 44px -18px rgba(16,24,40,.30);
+  transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.chrome{display:flex;align-items:center;gap:6px;height:26px;padding:0 12px;background:linear-gradient(#FBFCFD,#F3F5F8);border-bottom:1px solid rgba(16,24,40,.07)}
+.chrome i{width:8px;height:8px;border-radius:50%;background:#D5DAE1;flex:none}
+.chrome span{flex:0 1 38%;height:12px;margin:0 auto;border-radius:6px;background:rgba(16,24,40,.06);transform:translateX(-18px)}
+[data-route^="/work/"] .win :is(.pt-frame,.evo-frame,.opt-frame){border:0!important;border-radius:0!important;transform:none!important;box-shadow:none!important}
+.pt:hover .win,.evo:hover .win,.opt:hover .win{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(16,24,40,.08),0 4px 8px rgba(16,24,40,.06),0 30px 56px -20px rgba(16,24,40,.36)}
+[data-route^="/work/"] .ai-before img{border:0!important;border-radius:12px!important;box-shadow:0 0 0 1px rgba(16,24,40,.07),0 22px 44px -18px rgba(16,24,40,.28)}
+@media (max-width:600px){.chrome{height:20px}.chrome i{width:6px;height:6px}.stage{border-radius:14px}}
+@media (prefers-reduced-motion:reduce){.win{transition:none}.pt:hover .win,.evo:hover .win,.opt:hover .win{transform:none}}
 /* ===== Interaction layer: colours, action items, reveal motion ===== */
 :root{--c2:#3D63DD;--c3:#B9741C;--t1:#E2F3EC;--t2:#E7ECFC;--t3:#FBF0DE;--ease:cubic-bezier(.2,.7,.2,1)}
 /* colour-coded tags */
@@ -1593,7 +1610,17 @@ function initCat(root){
 /* ===== Reveal on scroll + count-up numbers ===== */
 const RV_SEL=".hero h1,.hero .art,.tabs,.list li,.wgrid li,.cs-head > *,.meta > div,.sec > h2,.sec > h3,.sec > p,.sec > figure,.sec > .blist > li,.sec > .two-col > div,.mstats > div,.ctiles .ct,.dlv > div,.chips span,.pull,.callout,.pn a,.mstack,.evo,.pt,.opt,.cons li,.prose > p,.prose > h2,.job,.skills > div,.two > div,.simple li,.cat-tl,.ai-before,.hint";
 let RV_IV=null;
+function initStage(root){
+  root.querySelectorAll(".pt-frame,.evo-frame,.opt-frame").forEach(fr=>{
+    if(fr.closest(".stage")) return;
+    const stage=document.createElement("div"); stage.className="stage";
+    const win=document.createElement("div"); win.className="win";
+    win.innerHTML='<div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span></span></div>';
+    fr.parentNode.insertBefore(stage,fr); stage.appendChild(win); win.appendChild(fr);
+  });
+}
 function initReveal(root){
+  initStage(root);
   clearInterval(RV_IV);
   document.documentElement.classList.add("rv-on");
   const els=[...root.querySelectorAll(RV_SEL)].filter(el=>!el.closest(".rv")||el.matches(".list li,.job,.cons li,.simple li"));
