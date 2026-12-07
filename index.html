@@ -988,6 +988,21 @@ html,body{overflow-x:clip}
 .evo-img,.mg-shot img{transform:none!important}
 .pt-img,.evo-img,.opt-img,.mg-shot img{will-change:auto!important;filter:none!important}
 .evo-hi{transition:opacity .6s ease!important}
+/* ===== Screens: square corners + highlighted stage */
+.win,.win .chrome,.win :is(.pt-frame,.evo-frame,.opt-frame),.pt-img,.evo-img,.opt-img,.mg-shot,.mg-shot img,.ms-shot,.ms-shot img,.ai-before img,.mlight,.mlight img,[data-route^="/work/"] .ai-before img{border-radius:0!important}
+.stage{border-radius:18px;padding:clamp(18px,3.4vw,40px);overflow:hidden;
+  background:
+    radial-gradient(70% 60% at 15% 0%,rgba(77,214,180,.28),transparent 65%),
+    radial-gradient(60% 60% at 100% 100%,rgba(93,125,240,.32),transparent 60%),
+    linear-gradient(150deg,#0F2A2A 0%,#13203A 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:18px 18px;pointer-events:none}
+.win{position:relative;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 60px -24px rgba(0,0,0,.65),0 12px 24px -12px rgba(0,0,0,.4)!important}
+.win .chrome{background:#F4F5F7;border-bottom:1px solid rgba(16,24,40,.08)}
+.pt-bar,.evo-bar{margin-top:14px}
+.mg-shot{background:linear-gradient(150deg,#0F2A2A,#13203A)!important;border:0!important;padding:14px!important}
+.mg-shot img{box-shadow:0 14px 28px -14px rgba(0,0,0,.6)}
+.mg-zoom{border-radius:0}
 /* ===== Interaction layer: colours, action items, reveal motion ===== */
 :root{--c2:#3D63DD;--c3:#B9741C;--t1:#E2F3EC;--t2:#E7ECFC;--t3:#FBF0DE;--ease:cubic-bezier(.2,.7,.2,1)}
 /* colour-coded tags */
