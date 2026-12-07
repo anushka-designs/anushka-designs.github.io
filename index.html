@@ -1001,6 +1001,7 @@ html,body{overflow-x:clip}
 .pt-bar,.evo-bar{margin-top:14px}
 .win{border-radius:12px;overflow:hidden}
 .win .chrome{border-radius:0}
+.mg-note{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);font-style:italic}
 /* ===== Interaction layer: colours, action items, reveal motion ===== */
 :root{--c2:#3D63DD;--c3:#B9741C;--t1:#E2F3EC;--t2:#E7ECFC;--t3:#FBF0DE;--ease:cubic-bezier(.2,.7,.2,1)}
 /* colour-coded tags */
@@ -2025,10 +2026,9 @@ function media(){
     <div><b>2 designers</b><span>working directly with clients</span></div>
     <div><b>AI-assisted</b><span>exploration with Claude, data-safe</span></div>
   </div>
-  <section class="sec"><h2>Every product, at a glance</h2>
-  <p class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9a2 2 0 0 1 4 0v2"/><path d="M17 10a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4 14a2 2 0 0 1 3.4-2L9 14"/></svg>Scroll sideways to see every product, and tap a screen to view it larger</p></section>
+  <section class="sec"><h2>Every product, at a glance</h2></section>
   </article>
-  <div class="mstack mgal"><div class="mg-nav"><span class="mono mg-count">${MEDIA_PRODUCTS.length} products</span><button type="button" class="mg-btn" data-mg="-1" aria-label="Previous products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="mg-btn" data-mg="1" aria-label="Next products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><ul class="mg-track" tabindex="0" aria-label="Products, scroll sideways">${MEDIA_PRODUCTS.map(panel).join("")}</ul></div>
+  <div class="mstack mgal"><div class="mg-nav"><span class="mono mg-count">${MEDIA_PRODUCTS.length} products</span><button type="button" class="mg-btn" data-mg="-1" aria-label="Previous products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="mg-btn" data-mg="1" aria-label="Next products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><ul class="mg-track" tabindex="0" aria-label="Products, scroll sideways">${MEDIA_PRODUCTS.map(panel).join("")}</ul><p class="mg-note">A selection of the products I worked on. The case study goes deeper into three of them; the rest are shown here for scope.</p></div>
   <article class="narrow">
   
 
